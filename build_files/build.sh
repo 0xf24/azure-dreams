@@ -21,6 +21,13 @@ dnf5 install -y syncplay vlc mpv
 #piper
 dnf5 install -y piper
 
+dnf5 config-manager addrepo --from-repofile=https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+
+#add tailscale
+dnf5 install -y tailscale
+
+dnf5 install -y davfs2
+
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
@@ -31,3 +38,5 @@ dnf5 install -y piper
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
+
+systemctl enable tailscaled
